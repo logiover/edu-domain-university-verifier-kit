@@ -1,0 +1,114 @@
+{
+  "name": "Logiover — Global Universities & Research Institutions API",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual-1",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://global-universities-research-institutions-api.p.rapidapi.com/search?q=Stanford&limit=5",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "={{ $env.RAPIDAPI_KEY }}"
+            },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "global-universities-research-institutions-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "http-rapidapi-2",
+      "name": "Global Universities & Research Institutions API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-1",
+              "name": "success",
+              "value": "={{ $json.success }}",
+              "type": "boolean"
+            },
+            {
+              "id": "field-2",
+              "name": "execution_ms",
+              "value": "={{ $json.meta.execution_ms }}",
+              "type": "number"
+            },
+            {
+              "id": "field-3",
+              "name": "data",
+              "value": "={{ $json.data }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-extract-3",
+      "name": "Extract Clean Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        740,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Global Universities & Research Institutions API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Global Universities & Research Institutions API": {
+      "main": [
+        [
+          {
+            "node": "Extract Clean Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "provider": "logiover",
+    "hubUrl": "https://rapidapi.com/logiover/api/global-universities-research-institutions-api",
+    "docsUrl": "https://logiover.com/apis/global-universities-research-institutions-api/"
+  }
+}
